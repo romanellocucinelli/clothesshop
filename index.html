@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="uz">
+
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Auth App</title>
+
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap"
+        rel="stylesheet" />
+
+    <style>
+        body {
+            font-family: 'Inter', sans-serif;
+            background: #9ca3af;
+        }
+
+        /* Telefon o'lchami: kompda 390x844, telefonda to'liq ekran */
+        #app {
+            position: relative;
+            width: 100%;
+            height: 100dvh;
+            background: #fff;
+            overflow: hidden;
+        }
+
+        @media (min-width: 500px) {
+            #app {
+                width: 390px;
+                height: 844px;
+                border-radius: 40px;
+                box-shadow: 0 20px 60px rgba(0, 0, 0, .35);
+            }
+        }
+
+        .fade {
+            animation: fade .35s ease;
+        }
+
+        @keyframes fade {
+            from {
+                opacity: 0;
+                transform: translateY(8px);
+            }
+
+            to {
+                opacity: 1;
+                transform: none;
+            }
+        }
+
+        .pop {
+            animation: pop .25s ease;
+        }
+
+        @keyframes pop {
+            from {
+                opacity: 0;
+                transform: scale(.92);
+            }
+
+            to {
+                opacity: 1;
+                transform: none;
+            }
+        }
+    </style>
+</head>
+
+<body class="min-h-screen flex items-center justify-center sm:p-6 text-[#1a1a1a]">
+    <div id="app"></div>
+
+    <!-- i18next (CDN) — hamma fayllardan OLDIN -->
+    <script src="https://cdn.jsdelivr.net/npm/i18next@23.16.8/i18next.min.js"></script>
+
+    <!-- tartib muhim: i18n -> home -> detail -> main -->
+    <script src="./i18n.js"></script>
+    <script src="./home.js"></script>
+    <script src="./detail.js"></script>
+    <script src="./main.js"></script>
+</body>
+
+</html>
